@@ -1,13 +1,14 @@
-import { getJson, getJsonOrUndefined } from "../api/http";
+import { getJson, getJsonOrUndefined, useHttpBackend } from "../api/http";
+import { demoBackend } from "../mock/demoBackend";
 import type { Subsystem } from "../types/subsystem";
 
 export const subsystemRepository = {
     getAll(): Promise<Subsystem[]> {
-        return getJson<Subsystem[]>("/delsystem");
+        return useHttpBackend ? getJson<Subsystem[]>("/delsystem") : demoBackend.delsystem();
     },
 
     /** Resolves to `undefined` when no subsystem has the given id */
     getById(id: number): Promise<Subsystem | undefined> {
-        return getJsonOrUndefined<Subsystem>(`/delsystem/${id}`);
+        return useHttpBackend ? getJsonOrUndefined<Subsystem>(`/delsystem/${id}`) : demoBackend.delsystemById(id);
     },
 };

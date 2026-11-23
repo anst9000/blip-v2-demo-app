@@ -1,10 +1,11 @@
-import { getJson } from "../api/http";
+import { getJson, useHttpBackend } from "../api/http";
+import { demoBackend } from "../mock/demoBackend";
 import { tillRader, type ApplikationRad, type ApplikationerSvar } from "../types/applikation";
 import type { ApplikationsVersion } from "../types/leverans";
 
 /** The response as it comes, grouped by subsystem */
 function getAll(): Promise<ApplikationerSvar> {
-    return getJson<ApplikationerSvar>("/applikationer");
+    return useHttpBackend ? getJson<ApplikationerSvar>("/applikationer") : demoBackend.applikationer();
 }
 
 export const applikationRepository = {
@@ -25,6 +26,8 @@ export const applikationRepository = {
 
     /** The application's versions, newest first, with the packages in each */
     getVersions(id: number): Promise<ApplikationsVersion[]> {
-        return getJson<ApplikationsVersion[]>(`/applikationer/${id}/versioner`);
+        return useHttpBackend
+            ? getJson<ApplikationsVersion[]>(`/applikationer/${id}/versioner`)
+            : demoBackend.versioner(id);
     },
 };

@@ -1,5 +1,5 @@
 interface ImportMetaEnv {
-    /** Base URL of the backend API, e.g. "https://blip.example.se/api". Default: "/api" (the mock backend) */
+    /** Base URL of the backend API, e.g. "https://blip.example.se/api". Default: none, the demo data in the browser is used */
     readonly VITE_API_URL?: string;
     /**
      * Address of an application's page in the other internal system, with "{id}"

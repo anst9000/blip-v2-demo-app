@@ -1,9 +1,13 @@
 /*
- * Fetches JSON from the backend. The base URL comes from VITE_API_URL; without
- * it the mock backend on /api is used (see mock-server/plugin.ts).
+ * Fetches JSON from the backend at VITE_API_URL. When it is not set the
+ * repositories use the demo data in the browser instead (src/mock/demoBackend.ts)
+ * and nothing is fetched from here.
  */
 
-const BASE_URL = (import.meta.env.VITE_API_URL || "/api").replace(/\/+$/, "");
+const BASE_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
+
+/** True when VITE_API_URL points at a backend; false means: use the demo data */
+export const useHttpBackend = BASE_URL !== "";
 
 /** The backend answered with an error status */
 export class HttpError extends Error {

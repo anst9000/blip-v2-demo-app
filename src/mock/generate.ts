@@ -9,7 +9,7 @@
  *   packages that changed are rebuilt; the rest keep their earlier version.
  * - The new versions are delivered to Test, then Acceptanstest, then Produktion.
  */
-import type { Applikation, ApplikationerSvar } from "../src/types/applikation.ts";
+import type { Applikation, ApplikationerSvar } from "../types/applikation.ts";
 import type {
     ApplikationsVersion,
     Leverans,
@@ -18,7 +18,7 @@ import type {
     Miljo,
     PaketTyp,
     PaketVersion,
-} from "../src/types/leverans.ts";
+} from "../types/leverans.ts";
 
 /** A small seeded random generator (mulberry32), returns 0 <= x < 1 */
 function createRandom(seed: number): () => number {

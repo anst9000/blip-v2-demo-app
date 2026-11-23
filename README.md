@@ -1,7 +1,7 @@
 # Blip v2-demo
 
 A small example app built with Vue 3, TypeScript, Vite and FKUI (Försäkringskassan's design
-system). All data comes from a mock backend and is made up.
+system). All data is made up demo data, served in the browser.
 
 Based on [fk-demo-app](https://github.com/anst9000/fk-demo-app), with these views:
 
@@ -20,23 +20,26 @@ when the network drops, and the page header has a light/dark/auto theme switch. 
 
 ## Backend
 
-The app fetches all data over HTTP from `VITE_API_URL` (default `/api`), see `src/api/http.ts`.
+The app needs no backend. By default the repositories (`src/repositories/`) get their data from
+`src/mock/demoBackend.ts`, in the browser: it loads `src/mock/data/applikationer.json` and
+`src/mock/data/delsystem.json` lazily and builds packages, versions and deliveries from the
+applications (`src/mock/generate.ts`). Every answer is delayed 300 ms. So the app works with
+`npm run dev`, `npm run preview` or any static file server for `dist/`.
 
-When `VITE_API_URL` is not set, a mock backend answers on `/api` inside the Vite dev and preview
-servers (`mock-server/plugin.ts`). It serves `mock-server/data/applikationer.json` as it is, and
-builds packages, versions and deliveries from it (`mock-server/generate.ts`). Every answer is
-delayed 300 ms.
+To use a real backend, copy `.env.example` to `.env.local` and set `VITE_API_URL`. The app then
+fetches everything over HTTP from there (`src/api/http.ts`):
 
 | Endpoint | Returns |
 |---|---|
-| `GET /api/applikationer` | The delsystem with their applications |
-| `GET /api/applikationer/:id/versioner` | An application's versions and packages, newest first |
-| `GET /api/leveranser` | All deliveries, newest first; `?applikation=:id` for one application's |
-| `GET /api/leveranser/:id` | One delivery |
-| `GET /api/delsystem`, `GET /api/delsystem/:id` | The old delsystem demo data |
+| `GET /applikationer` | The delsystem with their applications |
+| `GET /applikationer/:id/versioner` | An application's versions and packages, newest first |
+| `GET /leveranser` | All deliveries, newest first; `?applikation=:id` for one application's |
+| `GET /leveranser/:id` | One delivery |
+| `GET /delsystem`, `GET /delsystem/:id` | The old delsystem demo data |
 
-Add `?fel=500` (or another status) to any endpoint to get an error answer. To use a real backend,
-copy `.env.example` to `.env.local` and set `VITE_API_URL`.
+`mock-server/plugin.ts` is a Vite plugin that serves these endpoints on `/api` from the same demo
+data (with `?fel=500` and so on for simulated errors). It is not in use; to try the HTTP path
+against it, add `mockBackend()` to the plugins in `vite.config.ts` and set `VITE_API_URL=/api`.
 
 ## Link to the internal system
 

@@ -1,19 +1,22 @@
-import { getJson, getJsonOrUndefined } from "../api/http";
+import { getJson, getJsonOrUndefined, useHttpBackend } from "../api/http";
+import { demoBackend } from "../mock/demoBackend";
 import type { Leverans } from "../types/leverans";
 
 export const leveransRepository = {
     /** All deliveries, newest first */
     getAll(): Promise<Leverans[]> {
-        return getJson<Leverans[]>("/leveranser");
+        return useHttpBackend ? getJson<Leverans[]>("/leveranser") : demoBackend.leveranser();
     },
 
     /** The deliveries that include the given application, newest first */
     getForApplication(applikationId: number): Promise<Leverans[]> {
-        return getJson<Leverans[]>(`/leveranser?applikation=${encodeURIComponent(applikationId)}`);
+        return useHttpBackend
+            ? getJson<Leverans[]>(`/leveranser?applikation=${encodeURIComponent(applikationId)}`)
+            : demoBackend.leveranser(applikationId);
     },
 
     /** Resolves to `undefined` when no delivery has the given id */
     getById(id: number): Promise<Leverans | undefined> {
-        return getJsonOrUndefined<Leverans>(`/leveranser/${id}`);
+        return useHttpBackend ? getJsonOrUndefined<Leverans>(`/leveranser/${id}`) : demoBackend.leverans(id);
     },
 };

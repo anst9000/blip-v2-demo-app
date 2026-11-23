@@ -1,9 +1,10 @@
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
-import { mockBackend } from './mock-server/plugin.ts'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // The mock backend answers on /api; see mock-server/plugin.ts
-  plugins: [vue(), mockBackend()],
+  // The demo data is served in the browser (src/mock/demoBackend.ts). The HTTP
+  // mock backend in mock-server/plugin.ts is not in use; to try it, add
+  // mockBackend() here and set VITE_API_URL=/api.
+  plugins: [vue()],
 })

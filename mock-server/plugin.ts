@@ -1,7 +1,10 @@
 /*
- * A mock backend that runs inside Vite's dev and preview servers, so the app
+ * A mock backend that can run inside Vite's dev and preview servers, so the app
  * talks to it over real HTTP (fetch) at http://localhost:<port>/api/...
- * Point VITE_API_URL at a real backend to stop using it.
+ *
+ * Not in use: the app uses the same demo data in the browser instead
+ * (src/mock/demoBackend.ts). To try the HTTP path against it, add mockBackend()
+ * to the plugins in vite.config.ts and set VITE_API_URL=/api in .env.local.
  *
  * Endpoints (all GET, JSON):
  *   /api/applikationer                    the subsystems with their applications
@@ -18,12 +21,12 @@ import { readFileSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Connect, Plugin } from "vite";
 import type { ApplikationerSvar } from "../src/types/applikation.ts";
-import { generate } from "./generate.ts";
+import { generate } from "../src/mock/generate.ts";
 
 const DELAY_MS = 300;
 
 function readJson<T>(file: string): T {
-    return JSON.parse(readFileSync(new URL(`./data/${file}`, import.meta.url), "utf8")) as T;
+    return JSON.parse(readFileSync(new URL(`../src/mock/data/${file}`, import.meta.url), "utf8")) as T;
 }
 
 interface Subsystem {
