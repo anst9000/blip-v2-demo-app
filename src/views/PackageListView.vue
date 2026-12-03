@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, h } from "vue";
 import { type LocationQuery, useRoute, useRouter } from "vue-router";
 import { defineTableColumns } from "@fkui/vue";
+import NewWindowLink from "../components/NewWindowLink.vue";
 import PaginatedList from "../components/PaginatedList.vue";
 import TabList from "../components/TabList.vue";
 import { paketRepository } from "../repositories/paketRepository";
-import type { PaketRad } from "../types/paket";
+import type { Paket } from "../types/paket";
+import { INTERNT_SYSTEM_NAMN, internSystemPaketUrl } from "../utils/internSystem";
 
 const route = useRoute();
 const router = useRouter();
@@ -38,9 +40,30 @@ const tab = computed<Tab>({
     },
 });
 
-/* More columns go here when the backend has more fields for a package */
-const rpmColumns = defineTableColumns<PaketRad>([{ header: "RPM-paket", key: "filnamn", type: "text" }]);
-const sidopaketColumns = defineTableColumns<PaketRad>([{ header: "Sidopaket", key: "filnamn", type: "text" }]);
+/**
+ * The same columns in both tabs; only the name column's header differs. More
+ * columns go here when the backend has more fields for a package.
+ */
+function paketColumns(namnRubrik: string) {
+    return defineTableColumns<Paket>([
+        { header: namnRubrik, key: "filnamn", type: "text" },
+        {
+            /* The package's page in another internal system, opened in a new window */
+            header: INTERNT_SYSTEM_NAMN,
+            size: "shrink",
+            render: (row) =>
+                h(NewWindowLink, {
+                    href: internSystemPaketUrl(row.id),
+                    label: `Öppna ${row.filnamn} i ${INTERNT_SYSTEM_NAMN}`,
+                }),
+        },
+        /* A placeholder; what "Kod" will hold is not decided yet */
+        { header: "Kod", key: "kod", type: "text", size: "shrink" },
+    ]);
+}
+
+const rpmColumns = paketColumns("RPM-paket");
+const sidopaketColumns = paketColumns("Sidopaket");
 </script>
 
 <template>

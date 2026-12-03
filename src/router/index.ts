@@ -53,6 +53,14 @@ export const router = createRouter({
             meta: { title: "Internt system (låtsas)", standalone: true },
         },
         {
+            // Mock of a package's page in another internal system, see utils/internSystem.ts
+            path: "/mock/internt-system/paket/:id(\\d+)",
+            name: "mock-internt-system-paket",
+            component: () => import("../views/MockInternalSystemView.vue"),
+            props: (route) => ({ id: Number(route.params.id), typ: "paket" }),
+            meta: { title: "Internt system (låtsas)", standalone: true },
+        },
+        {
             path: "/:pathMatch(.*)*",
             name: "not-found",
             component: () => import("../views/NotFoundView.vue"),

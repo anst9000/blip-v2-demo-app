@@ -1,8 +1,8 @@
 import { getJson, useHttpBackend } from "../api/http";
 import { demoBackend } from "../mock/demoBackend";
-import { tillPaketRader, type PaketRad, type PaketSvar } from "../types/paket";
+import type { Paket, PaketSvar } from "../types/paket";
 
-/** The response as it comes, two lists of file names */
+/** The response as it comes, the two lists of packages */
 function getAll(): Promise<PaketSvar> {
     return useHttpBackend ? getJson<PaketSvar>("/paket") : demoBackend.paket();
 }
@@ -10,13 +10,22 @@ function getAll(): Promise<PaketSvar> {
 export const paketRepository = {
     getAll,
 
-    /** The rpm packages as rows */
-    async getRpmRows(): Promise<PaketRad[]> {
-        return tillPaketRader((await getAll()).rpmFilnamnLista);
+    /** The rpm packages */
+    async getRpmRows(): Promise<Paket[]> {
+        return (await getAll()).rpmPaketLista;
     },
 
-    /** The side packages as rows */
-    async getSidopaketRows(): Promise<PaketRad[]> {
-        return tillPaketRader((await getAll()).sidopaketFilnamnLista);
+    /** The side packages */
+    async getSidopaketRows(): Promise<Paket[]> {
+        return (await getAll()).sidopaketLista;
+    },
+
+    /**
+     * Resolves to `undefined` when no package in either list has the given
+     * id. The backend has no endpoint for one package, so the lists are searched.
+     */
+    async getById(id: number): Promise<Paket | undefined> {
+        const { rpmPaketLista, sidopaketLista } = await getAll();
+        return [...rpmPaketLista, ...sidopaketLista].find((paket) => paket.id === id);
     },
 };

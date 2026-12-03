@@ -1,21 +1,511 @@
 {
-  "rpmFilnamnLista": [
-    "ci-bot",
-    "ci-puppet",
-    "ci-web",
-    "fk-cid_blip_promotorn_pgsql",
-    "fk-cid_blip_promotor_wfapp"
+  "rpmPaketLista": [
+    {
+      "id": 1,
+      "filnamn": "ci-bot",
+      "kod": "CI"
+    },
+    {
+      "id": 2,
+      "filnamn": "ci-puppet",
+      "kod": "CI"
+    },
+    {
+      "id": 3,
+      "filnamn": "ci-web",
+      "kod": "CI"
+    },
+    {
+      "id": 4,
+      "filnamn": "fk-cid_blip_promotorn_pgsql",
+      "kod": "CID"
+    },
+    {
+      "id": 5,
+      "filnamn": "fk-cid_blip_promotor_wfapp",
+      "kod": "CID"
+    },
+    {
+      "id": 6,
+      "filnamn": "ci-agent",
+      "kod": "CI"
+    },
+    {
+      "id": 7,
+      "filnamn": "ci-api",
+      "kod": "CI"
+    },
+    {
+      "id": 8,
+      "filnamn": "ci-batch",
+      "kod": "CI"
+    },
+    {
+      "id": 9,
+      "filnamn": "ci-cache",
+      "kod": "CI"
+    },
+    {
+      "id": 10,
+      "filnamn": "ci-cron",
+      "kod": "CI"
+    },
+    {
+      "id": 11,
+      "filnamn": "ci-deploy",
+      "kod": "CI"
+    },
+    {
+      "id": 12,
+      "filnamn": "ci-gateway",
+      "kod": "CI"
+    },
+    {
+      "id": 13,
+      "filnamn": "ci-jenkins",
+      "kod": "CI"
+    },
+    {
+      "id": 14,
+      "filnamn": "ci-logship",
+      "kod": "CI"
+    },
+    {
+      "id": 15,
+      "filnamn": "ci-metrics",
+      "kod": "CI"
+    },
+    {
+      "id": 16,
+      "filnamn": "ci-monitor",
+      "kod": "CI"
+    },
+    {
+      "id": 17,
+      "filnamn": "ci-nexus",
+      "kod": "CI"
+    },
+    {
+      "id": 18,
+      "filnamn": "ci-proxy",
+      "kod": "CI"
+    },
+    {
+      "id": 19,
+      "filnamn": "ci-runner",
+      "kod": "CI"
+    },
+    {
+      "id": 20,
+      "filnamn": "ci-scheduler",
+      "kod": "CI"
+    },
+    {
+      "id": 21,
+      "filnamn": "ci-sonar",
+      "kod": "CI"
+    },
+    {
+      "id": 22,
+      "filnamn": "ci-vault",
+      "kod": "CI"
+    },
+    {
+      "id": 23,
+      "filnamn": "ci-worker",
+      "kod": "CI"
+    },
+    {
+      "id": 24,
+      "filnamn": "fk-cid_blip_admin",
+      "kod": "CID"
+    },
+    {
+      "id": 25,
+      "filnamn": "fk-cid_blip_api",
+      "kod": "CID"
+    },
+    {
+      "id": 26,
+      "filnamn": "fk-cid_blip_arkiv",
+      "kod": "CID"
+    },
+    {
+      "id": 27,
+      "filnamn": "fk-cid_blip_batch",
+      "kod": "CID"
+    },
+    {
+      "id": 28,
+      "filnamn": "fk-cid_blip_export",
+      "kod": "CID"
+    },
+    {
+      "id": 29,
+      "filnamn": "fk-cid_blip_import",
+      "kod": "CID"
+    },
+    {
+      "id": 30,
+      "filnamn": "fk-cid_blip_kalender",
+      "kod": "CID"
+    },
+    {
+      "id": 31,
+      "filnamn": "fk-cid_blip_notis",
+      "kod": "CID"
+    },
+    {
+      "id": 32,
+      "filnamn": "fk-cid_blip_portal",
+      "kod": "CID"
+    },
+    {
+      "id": 33,
+      "filnamn": "fk-cid_blip_regler",
+      "kod": "CID"
+    },
+    {
+      "id": 34,
+      "filnamn": "fk-cid_blip_rapport",
+      "kod": "CID"
+    },
+    {
+      "id": 35,
+      "filnamn": "fk-cid_blip_sok",
+      "kod": "CID"
+    },
+    {
+      "id": 36,
+      "filnamn": "fk-cid_blip_statistik",
+      "kod": "CID"
+    },
+    {
+      "id": 37,
+      "filnamn": "fk-cid_blip_web",
+      "kod": "CID"
+    },
+    {
+      "id": 38,
+      "filnamn": "fk-cid_blip_wfapp_db",
+      "kod": "CID"
+    },
+    {
+      "id": 39,
+      "filnamn": "fk-cid_blip_promotor_api",
+      "kod": "CID"
+    },
+    {
+      "id": 40,
+      "filnamn": "fk-cid_blip_promotorn_web",
+      "kod": "CID"
+    },
+    {
+      "id": 41,
+      "filnamn": "fk-abc_sup_regler",
+      "kod": "ABC"
+    },
+    {
+      "id": 42,
+      "filnamn": "fk-abc_sup_admin",
+      "kod": "ABC"
+    },
+    {
+      "id": 43,
+      "filnamn": "fk-nrd_int_kalender",
+      "kod": "NRD"
+    },
+    {
+      "id": 44,
+      "filnamn": "fk-nrd_sup_sok",
+      "kod": "NRD"
+    },
+    {
+      "id": 45,
+      "filnamn": "fk-spl_web_sok",
+      "kod": "SPL"
+    },
+    {
+      "id": 46,
+      "filnamn": "fk-spl_bas_brev",
+      "kod": "SPL"
+    },
+    {
+      "id": 47,
+      "filnamn": "fk-vld_bas_portal",
+      "kod": "VLD"
+    },
+    {
+      "id": 48,
+      "filnamn": "fk-vld_bat_import",
+      "kod": "VLD"
+    },
+    {
+      "id": 49,
+      "filnamn": "fk-wdh_bas_laskopia",
+      "kod": "WDH"
+    }
   ],
-  "sidopaketFilnamnLista": [
-    "ACTIVATE_WINDOWS.exe",
-    "ADM_0004_F01_BPMEXPORT.181005.tar",
-    "ADM_0005_A18_STYRDATA.191211.tar",
-    "CID_Pok_WLSCONF.1015.tar",
-    "CID_Pok_WLSCONF.1018.tar",
-    "CID_Pok_WLSCONF.1021.tar",
-    "CID_Qwe_WLSCONF.1021.tar",
-    "EXP_XMLAccess:EXP_0058_T01",
-    "oMyqRJ_Qwe_WLSCONF.5100.tar",
-    "zplblA_Qwe_WLSCONF.030.tar"
+  "sidopaketLista": [
+    {
+      "id": 1001,
+      "filnamn": "ACTIVATE_WINDOWS.exe",
+      "kod": "ACT"
+    },
+    {
+      "id": 1002,
+      "filnamn": "ADM_0004_F01_BPMEXPORT.181005.tar",
+      "kod": "ADM"
+    },
+    {
+      "id": 1003,
+      "filnamn": "ADM_0005_A18_STYRDATA.191211.tar",
+      "kod": "ADM"
+    },
+    {
+      "id": 1004,
+      "filnamn": "CID_Pok_WLSCONF.1015.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1005,
+      "filnamn": "CID_Pok_WLSCONF.1018.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1006,
+      "filnamn": "CID_Pok_WLSCONF.1021.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1007,
+      "filnamn": "CID_Qwe_WLSCONF.1021.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1008,
+      "filnamn": "EXP_XMLAccess:EXP_0058_T01",
+      "kod": "EXP"
+    },
+    {
+      "id": 1009,
+      "filnamn": "oMyqRJ_Qwe_WLSCONF.5100.tar",
+      "kod": "QWE"
+    },
+    {
+      "id": 1010,
+      "filnamn": "zplblA_Qwe_WLSCONF.030.tar",
+      "kod": "QWE"
+    },
+    {
+      "id": 1011,
+      "filnamn": "EXP_0011_F02_STYRDATA.210510.tar",
+      "kod": "EXP"
+    },
+    {
+      "id": 1012,
+      "filnamn": "SPL_0022_F01_PARAMETRAR.250715.tar",
+      "kod": "SPL"
+    },
+    {
+      "id": 1013,
+      "filnamn": "EXP_0060_A18_KALENDER.190909.tar",
+      "kod": "EXP"
+    },
+    {
+      "id": 1014,
+      "filnamn": "BLS_0073_F02_KALENDER.230113.tar",
+      "kod": "BLS"
+    },
+    {
+      "id": 1015,
+      "filnamn": "BLS_0010_A21_REGELVERK.171015.tar",
+      "kod": "BLS"
+    },
+    {
+      "id": 1016,
+      "filnamn": "NRD_0043_T01_BEHORIGHET.210528.tar",
+      "kod": "NRD"
+    },
+    {
+      "id": 1017,
+      "filnamn": "NRD_0059_F01_STYRDATA.180706.tar",
+      "kod": "NRD"
+    },
+    {
+      "id": 1018,
+      "filnamn": "NRD_0017_T01_PARAMETRAR.220310.tar",
+      "kod": "NRD"
+    },
+    {
+      "id": 1019,
+      "filnamn": "NRD_0082_A21_STATISTIK.260103.tar",
+      "kod": "NRD"
+    },
+    {
+      "id": 1020,
+      "filnamn": "ADM_0068_A21_BPMEXPORT.180221.tar",
+      "kod": "ADM"
+    },
+    {
+      "id": 1021,
+      "filnamn": "FYR_0081_A21_SCHEMA.240308.tar",
+      "kod": "FYR"
+    },
+    {
+      "id": 1022,
+      "filnamn": "VLD_0085_T01_PARAMETRAR.190823.tar",
+      "kod": "VLD"
+    },
+    {
+      "id": 1023,
+      "filnamn": "NRD_0073_F02_KALENDER.180302.tar",
+      "kod": "NRD"
+    },
+    {
+      "id": 1024,
+      "filnamn": "EXP_0027_P03_BREVMALL.221207.tar",
+      "kod": "EXP"
+    },
+    {
+      "id": 1025,
+      "filnamn": "FYR_0032_P03_BPMEXPORT.260206.tar",
+      "kod": "FYR"
+    },
+    {
+      "id": 1026,
+      "filnamn": "EXP_0047_F02_KALENDER.220520.tar",
+      "kod": "EXP"
+    },
+    {
+      "id": 1027,
+      "filnamn": "CID_Pok_WLSCONF.1026.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1028,
+      "filnamn": "CID_Pok_WLSCONF.1033.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1029,
+      "filnamn": "CID_Pok_WLSCONF.1028.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1030,
+      "filnamn": "CID_Qwe_WLSCONF.1032.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1031,
+      "filnamn": "CID_Qwe_WLSCONF.1012.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1032,
+      "filnamn": "CID_Tst_WLSCONF.1023.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1033,
+      "filnamn": "CID_Tst_WLSCONF.1016.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1034,
+      "filnamn": "CID_Tst_WLSCONF.1039.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1035,
+      "filnamn": "CID_Prd_WLSCONF.1003.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1036,
+      "filnamn": "CID_Prd_WLSCONF.1005.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1037,
+      "filnamn": "CID_Prd_WLSCONF.1039.tar",
+      "kod": "CID"
+    },
+    {
+      "id": 1038,
+      "filnamn": "EXP_XMLAccess:EXP_0075_T01",
+      "kod": "EXP"
+    },
+    {
+      "id": 1039,
+      "filnamn": "EXP_XMLAccess:EXP_0071_T01",
+      "kod": "EXP"
+    },
+    {
+      "id": 1040,
+      "filnamn": "EXP_XMLAccess:EXP_0015_T01",
+      "kod": "EXP"
+    },
+    {
+      "id": 1041,
+      "filnamn": "EXP_XMLAccess:EXP_0029_T01",
+      "kod": "EXP"
+    },
+    {
+      "id": 1042,
+      "filnamn": "EXP_XMLAccess:EXP_0022_T01",
+      "kod": "EXP"
+    },
+    {
+      "id": 1043,
+      "filnamn": "EXP_XMLAccess:EXP_0054_T01",
+      "kod": "EXP"
+    },
+    {
+      "id": 1044,
+      "filnamn": "EXP_XMLAccess:EXP_0018_T01",
+      "kod": "EXP"
+    },
+    {
+      "id": 1045,
+      "filnamn": "XDQdiL_Qwe_WLSCONF.8269.tar",
+      "kod": "QWE"
+    },
+    {
+      "id": 1046,
+      "filnamn": "tFBxqI_Qwe_WLSCONF.2736.tar",
+      "kod": "QWE"
+    },
+    {
+      "id": 1047,
+      "filnamn": "YHQbjk_Pok_WLSCONF.1779.tar",
+      "kod": "POK"
+    },
+    {
+      "id": 1048,
+      "filnamn": "FLLLNn_Pok_WLSCONF.9876.tar",
+      "kod": "POK"
+    },
+    {
+      "id": 1049,
+      "filnamn": "INSTALL_AGENT.exe",
+      "kod": "INS"
+    },
+    {
+      "id": 1050,
+      "filnamn": "SETUP_CERTS.exe",
+      "kod": "SET"
+    },
+    {
+      "id": 1051,
+      "filnamn": "UPDATE_DRIVERS.exe",
+      "kod": "UPD"
+    },
+    {
+      "id": 1052,
+      "filnamn": "FK_CLIENT_SETUP.exe",
+      "kod": "FK"
+    }
   ]
 }
