@@ -16,8 +16,7 @@ const router = useRouter();
 const menuItems: NavigationMenuItem[] = [
     { label: "Start", route: "start" },
     { label: "Applikationer", route: "applikationer" },
-    { label: "Leveranser", route: "leveranser" },
-    { label: "Delsystem", route: "delsystem" },
+    { label: "Paket", route: "paket" },
 ];
 
 const selectedSection = computed(() => route.meta.section ?? "");

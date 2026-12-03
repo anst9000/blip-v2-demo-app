@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { useRouter } from "vue-router";
 import { FBadge, FDefinitionList, FMessageBox, FTable, defineTableColumns } from "@fkui/vue";
 import DetailPage from "../components/DetailPage.vue";
 import { useResource } from "../composables/useResource";
@@ -10,7 +9,6 @@ import { leveransRepository } from "../repositories/leveransRepository";
 import { rpmFilnamn, type ApplikationsVersion, type Leverans, type PaketVersion } from "../types/leverans";
 
 const props = defineProps<{ id: number }>();
-const router = useRouter();
 
 const { data: item, loading, error } = useResource(
     () => applikationRepository.getById(props.id),
@@ -88,9 +86,8 @@ const versionColumns = defineTableColumns<VersionRow>([
 const deliveryColumns = defineTableColumns<Leverans>([
     {
         header: "Leverans",
-        type: "anchor",
-        text: (row) => row.namn,
-        href: (row) => router.resolve({ name: "leverans", params: { id: row.id } }).href,
+        type: "text",
+        value: (row) => row.namn,
     },
     { header: "Mål", type: "text", size: "shrink", value: (row) => row.mal },
     { header: "Datum", type: "text", size: "shrink", value: (row) => row.datum },

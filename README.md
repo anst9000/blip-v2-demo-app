@@ -9,8 +9,8 @@ Based on [fk-demo-app](https://github.com/anst9000/fk-demo-app), with these view
 - **Applikationer**: list with search, column settings (some columns hidden by default), a
   link to each application in another internal system, a tab grouped by delsystem, and a detail
   page with the application's packages, versions and deliveries
-- **Leveranser**: list and detail page with the packages in each delivery
-- **Delsystem**: list and detail page (old demo data, not yet linked to the applications)
+- **Paket**: two tabs, RPM-paket and Sidopaket, each a list of file names with search, sorting
+  and column settings
 
 See [BEGREPP.md](BEGREPP.md) for what delsystem, applikation, paket, version and leverans mean.
 
@@ -22,7 +22,7 @@ when the network drops, and the page header has a light/dark/auto theme switch. 
 
 The app needs no backend. By default the repositories (`src/repositories/`) get their data from
 `src/mock/demoBackend.ts`, in the browser: it loads `src/mock/data/applikationer.json` and
-`src/mock/data/delsystem.json` lazily and builds packages, versions and deliveries from the
+`src/mock/data/paket.json` lazily and builds packages, versions and deliveries from the
 applications (`src/mock/generate.ts`). Every answer is delayed 300 ms. So the app works with
 `npm run dev`, `npm run preview` or any static file server for `dist/`.
 
@@ -33,13 +33,8 @@ fetches everything over HTTP from there (`src/api/http.ts`):
 |---|---|
 | `GET /applikationer` | The delsystem with their applications |
 | `GET /applikationer/:id/versioner` | An application's versions and packages, newest first |
-| `GET /leveranser` | All deliveries, newest first; `?applikation=:id` for one application's |
-| `GET /leveranser/:id` | One delivery |
-| `GET /delsystem`, `GET /delsystem/:id` | The old delsystem demo data |
-
-`mock-server/plugin.ts` is a Vite plugin that serves these endpoints on `/api` from the same demo
-data (with `?fel=500` and so on for simulated errors). It is not in use; to try the HTTP path
-against it, add `mockBackend()` to the plugins in `vite.config.ts` and set `VITE_API_URL=/api`.
+| `GET /leveranser?applikation=:id` | The deliveries that include an application, newest first |
+| `GET /paket` | `{ rpmFilnamnLista, sidopaketFilnamnLista }`: the file names of the rpm and side packages |
 
 ## Link to the internal system
 

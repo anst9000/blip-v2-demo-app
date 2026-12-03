@@ -1,23 +1,9 @@
-import type { LeveransStatus, Miljo } from "../types/leverans";
-import type { Environment } from "../types/subsystem";
 
 export type BadgeStatus = "default" | "warning" | "error" | "success" | "info";
 
 /** Yes/no in Swedish, for boolean fields */
 export function jaNej(value: boolean): string {
     return value ? "Ja" : "Nej";
-}
-
-export function environmentBadge(environment: Environment): BadgeStatus {
-    return environment === "Produktion" ? "success" : environment === "Test" ? "warning" : "info";
-}
-
-export function miljoBadge(mal: Miljo): BadgeStatus {
-    return mal === "Produktion" ? "success" : mal === "Acceptanstest" ? "info" : "warning";
-}
-
-export function leveransStatusBadge(status: LeveransStatus): BadgeStatus {
-    return status === "Installerad" ? "success" : status === "Levererad" ? "info" : "default";
 }
 
 /** Today as YYYY-MM-DD, in local time */

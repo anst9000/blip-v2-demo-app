@@ -1,0 +1,21 @@
+{
+  "rpmFilnamnLista": [
+    "ci-bot",
+    "ci-puppet",
+    "ci-web",
+    "fk-cid_blip_promotorn_pgsql",
+    "fk-cid_blip_promotor_wfapp"
+  ],
+  "sidopaketFilnamnLista": [
+    "ACTIVATE_WINDOWS.exe",
+    "ADM_0004_F01_BPMEXPORT.181005.tar",
+    "ADM_0005_A18_STYRDATA.191211.tar",
+    "CID_Pok_WLSCONF.1015.tar",
+    "CID_Pok_WLSCONF.1018.tar",
+    "CID_Pok_WLSCONF.1021.tar",
+    "CID_Qwe_WLSCONF.1021.tar",
+    "EXP_XMLAccess:EXP_0058_T01",
+    "oMyqRJ_Qwe_WLSCONF.5100.tar",
+    "zplblA_Qwe_WLSCONF.030.tar"
+  ]
+}

@@ -3,20 +3,20 @@
  * src/api/http.ts), so the app needs no backend: it works with `vite dev`,
  * `vite preview` or any static file server.
  *
- * It gives the same data, filters and lookups as the HTTP endpoints of the
- * mock backend in mock-server/plugin.ts. The data is loaded lazily, generated
- * once, and every answer is delayed to feel like a network.
+ * It gives the same data and filters as the HTTP endpoints the repositories
+ * call. The data is loaded lazily, generated once, and every answer is delayed
+ * to feel like a network.
  */
 import { HttpError } from "../api/http";
 import type { ApplikationerSvar } from "../types/applikation";
 import type { ApplikationsVersion, Leverans } from "../types/leverans";
-import type { Subsystem } from "../types/subsystem";
+import type { PaketSvar } from "../types/paket";
 
 const DELAY_MS = 300;
 
 interface DemoData {
     applikationer: ApplikationerSvar;
-    delsystem: Subsystem[];
+    paket: PaketSvar;
     versioner: Map<number, ApplikationsVersion[]>;
     leveranser: Leverans[];
 }
@@ -25,13 +25,13 @@ let loading: Promise<DemoData> | undefined;
 
 function loadData(): Promise<DemoData> {
     loading ??= (async () => {
-        const [applikationer, delsystem, { generate }] = await Promise.all([
+        const [applikationer, paket, { generate }] = await Promise.all([
             import("./data/applikationer.json"),
-            import("./data/delsystem.json"),
+            import("./data/paket.json"),
             import("./generate"),
         ]);
         const svar = applikationer.default as ApplikationerSvar;
-        return { applikationer: svar, delsystem: delsystem.default as Subsystem[], ...generate(svar) };
+        return { applikationer: svar, paket: paket.default, ...generate(svar) };
     })().catch((e: unknown) => {
         // Let the next call try again, e.g. after a dropped network
         loading = undefined;
@@ -70,27 +70,15 @@ export const demoBackend = {
         return found;
     },
 
-    /** Like GET /leveranser[?applikation=:id] */
-    leveranser(applikationId?: number): Promise<Leverans[]> {
+    /** Like GET /leveranser?applikation=:id */
+    leveranser(applikationId: number): Promise<Leverans[]> {
         return answer((data) =>
-            applikationId === undefined
-                ? data.leveranser
-                : data.leveranser.filter((leverans) => leverans.applikationer.some((app) => app.id === applikationId)),
+            data.leveranser.filter((leverans) => leverans.applikationer.some((app) => app.id === applikationId)),
         );
     },
 
-    /** Like GET /leveranser/:id, but `undefined` instead of 404 */
-    leverans(id: number): Promise<Leverans | undefined> {
-        return answer((data) => data.leveranser.find((leverans) => leverans.id === id));
-    },
-
-    /** Like GET /delsystem */
-    delsystem(): Promise<Subsystem[]> {
-        return answer((data) => data.delsystem);
-    },
-
-    /** Like GET /delsystem/:id, but `undefined` instead of 404 */
-    delsystemById(id: number): Promise<Subsystem | undefined> {
-        return answer((data) => data.delsystem.find((item) => item.id === id));
+    /** Like GET /paket */
+    paket(): Promise<PaketSvar> {
+        return answer((data) => data.paket);
     },
 };

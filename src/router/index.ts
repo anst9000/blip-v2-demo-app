@@ -39,30 +39,10 @@ export const router = createRouter({
             meta: { title: "Applikation", section: "applikationer" },
         },
         {
-            path: "/leveranser",
-            name: "leveranser",
-            component: () => import("../views/DeliveryListView.vue"),
-            meta: { title: "Leveranser", section: "leveranser" },
-        },
-        {
-            path: "/leveranser/:id(\\d+)",
-            name: "leverans",
-            component: () => import("../views/DeliveryDetailView.vue"),
-            props: (route) => ({ id: Number(route.params.id) }),
-            meta: { title: "Leverans", section: "leveranser" },
-        },
-        {
-            path: "/delsystem",
-            name: "delsystem",
-            component: () => import("../views/SubsystemListView.vue"),
-            meta: { title: "Delsystem", section: "delsystem" },
-        },
-        {
-            path: "/delsystem/:id(\\d+)",
-            name: "delsystem-detalj",
-            component: () => import("../views/SubsystemDetailView.vue"),
-            props: (route) => ({ id: Number(route.params.id) }),
-            meta: { title: "Delsystem", section: "delsystem" },
+            path: "/paket",
+            name: "paket",
+            component: () => import("../views/PackageListView.vue"),
+            meta: { title: "Paket", section: "paket" },
         },
         {
             // Mock of an application's page in another internal system, see utils/internSystem.ts

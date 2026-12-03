@@ -27,7 +27,7 @@ const props = withDefaults(
         listId: string;
         /** Loads all items, e.g. from a repository */
         load: () => Promise<T[]>;
-        /** The first column should be the link to the detail page; it is always shown */
+        /** The first column should be the link to the detail page (if any); it is always shown */
         columns: Array<TableColumn<T, keyof T>>;
         /** Word used in the caption, e.g. "applikationer" */
         noun: string;
@@ -37,8 +37,10 @@ const props = withDefaults(
         filter?: (row: T) => boolean;
         /** Headers of the columns that are hidden until the user shows them */
         defaultHidden?: string[];
+        /** False for lists without detail pages: the rows are then not clickable */
+        rowLinks?: boolean;
     }>(),
-    { queryPrefix: "", filter: undefined, defaultHidden: () => [] },
+    { queryPrefix: "", filter: undefined, defaultHidden: () => [], rowLinks: true },
 );
 
 const { data, loading, error } = useResource(props.load);
@@ -157,7 +159,7 @@ const isFiltered = computed(() => filteredData.value.length !== (data.value?.len
                                 :columns="visibleColumns"
                                 key-attribute="id"
                                 striped
-                                :row-class="() => 'clickable-row'"
+                                :row-class="() => (rowLinks ? 'clickable-row' : '')"
                             >
                                 <template #caption>
                                     <span aria-live="polite">

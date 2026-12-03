@@ -17,16 +17,10 @@ const sections: Section[] = [
         linkText: "Visa applikationer",
     },
     {
-        title: "Leveranser",
-        text: "Paket i exakta versioner som levereras till test, acceptanstest och produktion.",
-        to: "/leveranser",
-        linkText: "Visa leveranser",
-    },
-    {
-        title: "Delsystem",
-        text: "Alla delsystem med team, miljö och version.",
-        to: "/delsystem",
-        linkText: "Visa delsystem",
+        title: "Paket",
+        text: "Alla rpm-paket och sidopaket.",
+        to: "/paket",
+        linkText: "Visa paket",
     },
 ];
 </script>
@@ -36,7 +30,7 @@ const sections: Section[] = [
         <h1>Välkommen till Blip v2-demo</h1>
         <p class="hero__lead">
             En liten exempelapplikation byggd med Vue, TypeScript och Försäkringskassans
-            designsystem. All data hämtas från en mockad backend och är påhittad.
+            designsystem. All data är påhittad.
         </p>
         <router-link to="/applikationer" class="button button--primary">Kom igång</router-link>
     </section>
