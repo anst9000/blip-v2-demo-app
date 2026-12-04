@@ -12,12 +12,12 @@ export const paketRepository = {
 
     /** The rpm packages */
     async getRpmRows(): Promise<Paket[]> {
-        return (await getAll()).rpmPaketLista;
+        return (await getAll()).rpmFilnamnLista;
     },
 
     /** The side packages */
     async getSidopaketRows(): Promise<Paket[]> {
-        return (await getAll()).sidopaketLista;
+        return (await getAll()).sidopaketFilnamnLista;
     },
 
     /**
@@ -25,7 +25,7 @@ export const paketRepository = {
      * id. The backend has no endpoint for one package, so the lists are searched.
      */
     async getById(id: number): Promise<Paket | undefined> {
-        const { rpmPaketLista, sidopaketLista } = await getAll();
-        return [...rpmPaketLista, ...sidopaketLista].find((paket) => paket.id === id);
+        const { rpmFilnamnLista, sidopaketFilnamnLista } = await getAll();
+        return [...rpmFilnamnLista, ...sidopaketFilnamnLista].find((paket) => paket.id === id);
     },
 };

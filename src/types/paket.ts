@@ -14,7 +14,7 @@ export interface Paket {
 /** The packages as the backend returns them (GET /paket) */
 export interface PaketSvar {
     /** The rpm packages, e.g. "ci-bot" */
-    rpmPaketLista: Paket[];
+    rpmFilnamnLista: Paket[];
     /** Side packages that are not rpm packages, e.g. "CID_Pok_WLSCONF.1015.tar" */
-    sidopaketLista: Paket[];
+    sidopaketFilnamnLista: Paket[];
 }

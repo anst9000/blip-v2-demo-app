@@ -1,5 +1,5 @@
 {
-  "rpmPaketLista": [
+  "rpmFilnamnLista": [
     {
       "id": 1,
       "filnamn": "ci-bot",
@@ -246,7 +246,7 @@
       "kod": "WDH"
     }
   ],
-  "sidopaketLista": [
+  "sidopaketFilnamnLista": [
     {
       "id": 1001,
       "filnamn": "ACTIVATE_WINDOWS.exe",

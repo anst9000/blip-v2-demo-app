@@ -35,7 +35,7 @@ fetches everything over HTTP from there (`src/api/http.ts`):
 | `GET /applikationer` | The delsystem with their applications |
 | `GET /applikationer/:id/versioner` | An application's versions and packages, newest first |
 | `GET /leveranser?applikation=:id` | The deliveries that include an application, newest first |
-| `GET /paket` | `{ rpmPaketLista, sidopaketLista }`: the rpm and side packages, each `{ id, filnamn, kod }` |
+| `GET /paket` | `{ rpmFilnamnLista, sidopaketFilnamnLista }`: the rpm and side packages, each `{ id, filnamn, kod }` |
 
 ## Link to the internal system
 
