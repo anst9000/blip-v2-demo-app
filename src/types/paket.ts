@@ -1,20 +1,18 @@
-/** One package as the backend returns it */
-export interface Paket {
-    /** Unique across both lists; used in the link to the other system */
-    id: number;
-    /** File name, e.g. "ci-bot" or "CID_Pok_WLSCONF.1015.tar" */
-    filnamn: string;
-    /**
-     * Placeholder: a short code, for now the subsystem code the name starts
-     * with (e.g. "CID"). What the field will really hold is not decided yet.
-     */
-    kod: string;
-}
-
-/** The packages as the backend returns them (GET /paket) */
+/** The packages as the backend returns them (GET /paket): two lists of file names */
 export interface PaketSvar {
     /** The rpm packages, e.g. "ci-bot" */
-    rpmFilnamnLista: Paket[];
+    rpmFilnamnLista: string[];
     /** Side packages that are not rpm packages, e.g. "CID_Pok_WLSCONF.1015.tar" */
-    sidopaketFilnamnLista: Paket[];
+    sidopaketFilnamnLista: string[];
+}
+
+/** One package as a row in a list. The id is only for the table; it is not searched. */
+export interface PaketRad {
+    id: number;
+    filnamn: string;
+}
+
+/** Turns a list of file names into rows, numbered in the order they came */
+export function tillPaketRader(filnamn: string[]): PaketRad[] {
+    return filnamn.map((namn, index) => ({ id: index + 1, filnamn: namn }));
 }

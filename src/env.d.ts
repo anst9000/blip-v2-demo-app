@@ -6,11 +6,6 @@ interface ImportMetaEnv {
      * where the application's id goes. Default: a mock page in this app.
      */
     readonly VITE_INTERNT_SYSTEM_URL?: string;
-    /**
-     * Address of a package's page in the other internal system, with "{id}"
-     * where the package's id goes. Default: a mock page in this app.
-     */
-    readonly VITE_INTERNT_SYSTEM_PAKET_URL?: string;
 }
 
 interface ImportMeta {

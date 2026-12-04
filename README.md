@@ -9,8 +9,7 @@ Based on [fk-demo-app](https://github.com/anst9000/fk-demo-app), with these view
 - **Applikationer**: list with search, column settings (some columns hidden by default), a
   link to each application in another internal system, a tab grouped by delsystem, and a detail
   page with the application's packages, versions and deliveries
-- **Paket**: two tabs, RPM-paket and Sidopaket, each a list of packages (file name, a link to
-  the package in another internal system, and a placeholder "Kod") with search, sorting, paging
+- **Paket**: two tabs, RPM-paket and Sidopaket, each a list of file names with search, sorting
   and column settings
 
 See [BEGREPP.md](BEGREPP.md) for what delsystem, applikation, paket, version and leverans mean.
@@ -35,7 +34,7 @@ fetches everything over HTTP from there (`src/api/http.ts`):
 | `GET /applikationer` | The delsystem with their applications |
 | `GET /applikationer/:id/versioner` | An application's versions and packages, newest first |
 | `GET /leveranser?applikation=:id` | The deliveries that include an application, newest first |
-| `GET /paket` | `{ rpmFilnamnLista, sidopaketFilnamnLista }`: the rpm and side packages, each `{ id, filnamn, kod }` |
+| `GET /paket` | `{ rpmFilnamnLista, sidopaketFilnamnLista }`: the file names of the rpm and side packages |
 
 ## Link to the internal system
 
@@ -44,10 +43,6 @@ internal system, in a new window. The address comes from `VITE_INTERNT_SYSTEM_UR
 is replaced by the application's id (see `src/utils/internSystem.ts`). Until it is set, the link
 goes to a mock page in this app, `/mock/internt-system/applikation/:id`, which only shows the
 application's name and id.
-
-The Paket page has the same kind of link column for each package. Its address comes from
-`VITE_INTERNT_SYSTEM_PAKET_URL`, with `{id}` replaced by the package's id; until it is set, the
-link goes to `/mock/internt-system/paket/:id`.
 
 ## Commands
 

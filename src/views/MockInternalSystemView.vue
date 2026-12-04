@@ -1,37 +1,24 @@
 <script setup lang="ts">
 /**
- * Stands in for an application's or a package's page in another internal
- * system until the real addresses are set (VITE_INTERNT_SYSTEM_URL and
- * VITE_INTERNT_SYSTEM_PAKET_URL). It is shown without Blip's header and menu,
- * since it is meant to be a separate application.
+ * Stands in for the application's page in another internal system until its
+ * real address is set (VITE_INTERNT_SYSTEM_URL). It is shown without Blip's
+ * header and menu, since it is meant to be a separate application.
  */
 import { FMessageBox } from "@fkui/vue";
 import { useResource } from "../composables/useResource";
 import { applikationRepository } from "../repositories/applikationRepository";
-import { paketRepository } from "../repositories/paketRepository";
 import { INTERNT_SYSTEM_NAMN } from "../utils/internSystem";
 
-const props = withDefaults(defineProps<{ id: number; typ?: "applikation" | "paket" }>(), {
-    typ: "applikation",
-});
-
-/** The name and id of what the page shows, the same for both kinds */
-async function load(): Promise<{ namn: string; id: number } | undefined> {
-    if (props.typ === "paket") {
-        const paket = await paketRepository.getById(props.id);
-        return paket && { namn: paket.filnamn, id: paket.id };
-    }
-    return applikationRepository.getById(props.id);
-}
-
-const noun = props.typ === "paket" ? "paketet" : "applikationen";
-const indefinite = props.typ === "paket" ? "inget paket" : "ingen applikation";
+const props = defineProps<{ id: number }>();
 
 const {
     data: item,
     loading,
     error,
-} = useResource(load, () => props.id);
+} = useResource(
+    () => applikationRepository.getById(props.id),
+    () => props.id,
+);
 </script>
 
 <template>
@@ -42,14 +29,14 @@ const {
 
         <h1>{{ INTERNT_SYSTEM_NAMN }}</h1>
 
-        <p v-if="loading">Hämtar {{ noun }}…</p>
+        <p v-if="loading">Hämtar applikationen…</p>
         <f-message-box v-else-if="error" type="error">
             <template #default="{ headingSlotClass }">
-                <h2 :class="headingSlotClass">Kunde inte hämta {{ noun }}</h2>
+                <h2 :class="headingSlotClass">Kunde inte hämta applikationen</h2>
                 <p>{{ error }}</p>
             </template>
         </f-message-box>
-        <p v-else-if="!item">Det finns {{ indefinite }} med id {{ id }}.</p>
+        <p v-else-if="!item">Det finns ingen applikation med id {{ id }}.</p>
         <dl v-else class="mock-system__facts">
             <dt>Namn</dt>
             <dd>{{ item.namn }}</dd>
