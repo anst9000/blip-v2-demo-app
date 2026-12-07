@@ -6,6 +6,20 @@ export function jaNej(value: boolean): string {
     return value ? "Ja" : "Nej";
 }
 
+/**
+ * A backend timestamp ("2023-05-12T09:20:45.987", local time) as
+ * "2023-05-12 09:20". Anything else is shown as it is.
+ */
+export function formatTidpunkt(tidpunkt: string): string {
+    const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(tidpunkt);
+    return match ? `${match[1]} ${match[2]}` : tidpunkt;
+}
+
+/** Badge colour for a delivery status: production approved is success */
+export function leveransStatusBadge(status: string): BadgeStatus {
+    return status === "PROD_APPROVED" ? "success" : "default";
+}
+
 /** Today as YYYY-MM-DD, in local time */
 export function today(): string {
     const now = new Date();

@@ -3,8 +3,9 @@
  */
 
 function isSearchable(key: string, value: unknown): value is string | number {
-    // ids are internal and would give confusing matches
-    if (key === "id" || key.endsWith("Id")) {
+    // Numeric ids are internal and would give confusing matches; text ids such
+    // as a release id or commit id are searched
+    if (key === "id" || (key.endsWith("Id") && typeof value === "number")) {
         return false;
     }
     return typeof value === "string" || typeof value === "number";

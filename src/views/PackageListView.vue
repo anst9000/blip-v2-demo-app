@@ -5,7 +5,7 @@ import { defineTableColumns } from "@fkui/vue";
 import PaginatedList from "../components/PaginatedList.vue";
 import TabList from "../components/TabList.vue";
 import { paketRepository } from "../repositories/paketRepository";
-import type { PaketRad } from "../types/paket";
+import type { PaketRad, PaketTyp } from "../types/paket";
 
 const route = useRoute();
 const router = useRouter();
@@ -38,14 +38,29 @@ const tab = computed<Tab>({
     },
 });
 
-/* More columns go here when the backend has more fields for a package */
-const rpmColumns = defineTableColumns<PaketRad>([{ header: "RPM-paket", key: "filnamn", type: "text" }]);
-const sidopaketColumns = defineTableColumns<PaketRad>([{ header: "Sidopaket", key: "filnamn", type: "text" }]);
+/**
+ * The name links to the package's page; clicking anywhere on the row follows
+ * it. More columns go here when the backend has more fields for a package.
+ */
+function paketColumns(header: string, typ: PaketTyp) {
+    return defineTableColumns<PaketRad>([
+        {
+            header,
+            type: "anchor",
+            key: "filnamn",
+            text: (row) => row.filnamn,
+            href: (row) => router.resolve({ name: "paket-detalj", params: { typ, filnamn: row.filnamn } }).href,
+        },
+    ]);
+}
+
+const rpmColumns = paketColumns("RPM-paket", "rpm");
+const sidopaketColumns = paketColumns("Sidopaket", "sidopaket");
 </script>
 
 <template>
     <h1>Paket</h1>
-    <p>Påhittade paket: rpm-paket och sidopaket.</p>
+    <p>Påhittade paket: rpm-paket och sidopaket. Klicka på ett paket för att se vilka applikationer det har ingått i.</p>
 
     <tab-list v-model="tab" label="Visa paket" id-prefix="paket" :tabs />
 
@@ -57,7 +72,6 @@ const sidopaketColumns = defineTableColumns<PaketRad>([{ header: "Sidopaket", ke
             :load="paketRepository.getRpmRows"
             :columns="rpmColumns"
             noun="rpm-paket"
-            :row-links="false"
         />
         <paginated-list
             v-else
@@ -66,7 +80,6 @@ const sidopaketColumns = defineTableColumns<PaketRad>([{ header: "Sidopaket", ke
             :load="paketRepository.getSidopaketRows"
             :columns="sidopaketColumns"
             noun="sidopaket"
-            :row-links="false"
         />
     </div>
 </template>

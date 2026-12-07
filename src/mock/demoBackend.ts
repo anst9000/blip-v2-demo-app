@@ -10,7 +10,7 @@
 import { HttpError } from "../api/http";
 import type { ApplikationerSvar } from "../types/applikation";
 import type { ApplikationsVersion, Leverans } from "../types/leverans";
-import type { PaketSvar } from "../types/paket";
+import type { PaketForekomst, PaketSvar, PaketTyp } from "../types/paket";
 
 const DELAY_MS = 300;
 
@@ -19,19 +19,32 @@ interface DemoData {
     paket: PaketSvar;
     versioner: Map<number, ApplikationsVersion[]>;
     leveranser: Leverans[];
+    /** Builds the made-up applications for one package */
+    forekomster: (filnamn: string) => PaketForekomst[];
 }
 
 let loading: Promise<DemoData> | undefined;
 
 function loadData(): Promise<DemoData> {
     loading ??= (async () => {
-        const [applikationer, paket, { generate }] = await Promise.all([
+        const [applikationer, paket, { generate }, { paketForekomster }] = await Promise.all([
             import("./data/applikationer.json"),
             import("./data/paket.json"),
             import("./generate"),
+            import("./paketForekomster"),
         ]);
         const svar = applikationer.default as ApplikationerSvar;
-        return { applikationer: svar, paket: paket.default, ...generate(svar) };
+        /* Each package's rows are built the first time they are asked for */
+        const cache = new Map<string, PaketForekomst[]>();
+        const forekomster = (filnamn: string) => {
+            let rader = cache.get(filnamn);
+            if (!rader) {
+                rader = paketForekomster(filnamn, svar);
+                cache.set(filnamn, rader);
+            }
+            return rader;
+        };
+        return { applikationer: svar, paket: paket.default, forekomster, ...generate(svar) };
     })().catch((e: unknown) => {
         // Let the next call try again, e.g. after a dropped network
         loading = undefined;
@@ -80,5 +93,17 @@ export const demoBackend = {
     /** Like GET /paket */
     paket(): Promise<PaketSvar> {
         return answer((data) => data.paket);
+    },
+
+    /**
+     * Like GET /paket/{typ}/{filnamn}/applikationer: the application versions
+     * the package has been part of, newest first. `undefined` instead of 404
+     * when there is no such package.
+     */
+    paketForekomster(typ: PaketTyp, filnamn: string): Promise<PaketForekomst[] | undefined> {
+        return answer((data) => {
+            const lista = typ === "rpm" ? data.paket.rpmFilnamnLista : data.paket.sidopaketFilnamnLista;
+            return lista.includes(filnamn) ? data.forekomster(filnamn) : undefined;
+        });
     },
 };

@@ -34,7 +34,7 @@ async function errorText(response: Response): Promise<string> {
 }
 
 /**
- * GET `path` (e.g. "/paket") and parse the answer as JSON.
+ * GET `path` (e.g. "/paket" or "/paket/rpm/ci-bot/applikationer") and parse the answer as JSON.
  * Throws HttpError for error statuses and an Error with a readable text when
  * the server cannot be reached.
  */

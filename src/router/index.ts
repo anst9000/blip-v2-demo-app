@@ -45,6 +45,14 @@ export const router = createRouter({
             meta: { title: "Paket", section: "paket" },
         },
         {
+            // The applications a package has been in; the name may contain ":" and "."
+            path: "/paket/:typ(rpm|sidopaket)/:filnamn",
+            name: "paket-detalj",
+            component: () => import("../views/PackageDetailView.vue"),
+            props: (route) => ({ typ: route.params.typ, filnamn: route.params.filnamn }),
+            meta: { title: "Paket", section: "paket" },
+        },
+        {
             // Mock of an application's page in another internal system, see utils/internSystem.ts
             path: "/mock/internt-system/applikation/:id(\\d+)",
             name: "mock-internt-system",

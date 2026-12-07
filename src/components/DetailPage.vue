@@ -2,14 +2,19 @@
 import { RouterLink, type RouteLocationRaw } from "vue-router";
 import { FMessageBox } from "@fkui/vue";
 
-defineProps<{
-    loading: boolean;
-    error: string | null;
-    /** True when loading finished but the item does not exist */
-    notFound: boolean;
-    backTo: RouteLocationRaw;
-    backLabel: string;
-}>();
+withDefaults(
+    defineProps<{
+        loading: boolean;
+        error: string | null;
+        /** True when loading finished but the item does not exist */
+        notFound: boolean;
+        backTo: RouteLocationRaw;
+        backLabel: string;
+        /** Shown when the item does not exist */
+        notFoundText?: string;
+    }>(),
+    { notFoundText: "Det finns ingen post med det här id:t." },
+);
 </script>
 
 <template>
@@ -27,7 +32,7 @@ defineProps<{
     <f-message-box v-else-if="notFound" type="warning">
         <template #default="{ headingSlotClass }">
             <h2 :class="headingSlotClass">Hittades inte</h2>
-            <p>Det finns ingen post med det här id:t.</p>
+            <p>{{ notFoundText }}</p>
         </template>
     </f-message-box>
 
